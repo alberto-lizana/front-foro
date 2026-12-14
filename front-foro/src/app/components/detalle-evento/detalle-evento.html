@@ -1,0 +1,286 @@
+<div class="container py-4">
+
+  <a routerLink="/eventos" class="det-volver">
+    <i class="bi bi-arrow-left"></i> Volver a eventos
+  </a>
+
+  @if (cargando()) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-info" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <p class="text-muted mt-2">Cargando evento...</p>
+    </div>
+  }
+  @else if (error()) {
+    <div class="alert alert-danger mt-3" role="alert">{{ error() }}</div>
+  }
+  @else if (evento(); as ev) {
+
+    <!-- DETALLE DEL EVENTO -->
+    <div class="evt-wrap evt-detalle-wrap" [class.evento-inactivo]="!ev.isActive">
+      <div class="evt-card evt-detalle">
+
+        @if (!ev.isActive) {
+          <span class="evt-badge">INACTIVO</span>
+        }
+
+        <img class="evt-img evt-detalle-img"
+             src="assets/IMG/default_evento.jpg"
+             alt="Imagen del evento" />
+
+        <div class="evt-body evt-detalle-body">
+
+          <div class="evt-detalle-encabezado">
+            <h2 class="evt-title">{{ ev.titulo }}</h2>
+
+            @if (ev.isActive) {
+              <span class="evt-estado activo">
+                <i class="bi bi-check-circle-fill"></i> Activo
+              </span>
+            } @else {
+              <span class="evt-estado inactivo">
+                <i class="bi bi-x-circle-fill"></i> Inactivo
+              </span>
+            }
+          </div>
+
+          <div class="evt-detalle-separador"></div>
+
+          <h5 class="evt-detalle-subtitulo">
+            <i class="bi bi-info-circle-fill"></i> Información del evento
+          </h5>
+
+          <div class="evt-detalle-info">
+
+            <div class="row g-3">
+
+              <div class="col-12 col-md-6">
+                <div class="evt-info-item">
+                  <i class="bi bi-calendar-event"></i>
+                  <div>
+                    <span>Fecha de inicio</span>
+                    <strong>{{ ev.fechaInicioEvento | date:'dd/MM/yyyy HH:mm' }}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <div class="evt-info-item">
+                  <i class="bi bi-calendar-event"></i>
+                  <div>
+                    <span>Fecha de término</span>
+                    <strong>{{ ev.fechaTerminoEvento | date:'dd/MM/yyyy HH:mm' }}</strong>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="col-12 col-md-6">
+                <div class="evt-info-item">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <div>
+                    <span>Ubicación</span>
+                    <strong>{{ ev.ubicacion }}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <div class="evt-info-item">
+                  <i class="bi bi-map-fill"></i>
+                  <div>
+                    <span>Región</span>
+                    <strong>{{ regionNombre() }}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <div class="evt-info-item">
+                  <i class="bi bi-person-circle"></i>
+                  <div>
+                    <span>Organizado por</span>
+                    <strong>{{ ev.autorEvento.username }}</strong>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="evt-detalle-separador"></div>
+
+          <div class="evt-detalle-footer">
+            <i class="bi bi-clock-history"></i>
+            Publicado el {{ ev.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- COMENTARIOS -->
+    <section class="det-comentarios">
+
+      <h4 class="det-comentarios-titulo">
+        <i class="bi bi-chat-left-text-fill"></i>
+        Comentarios
+        <span class="det-contador">{{ comentarios().length }}</span>
+      </h4>
+
+      @if (cargandoComentarios()) {
+        <div class="text-center py-3">
+          <div class="spinner-border spinner-border-sm text-info"></div>
+          <p class="det-vacio mt-2 mb-0">Cargando comentarios...</p>
+        </div>
+      }
+      @else if (errorComentarios()) {
+        <div class="alert alert-danger">{{ errorComentarios() }}</div>
+      }
+      @else if (comentarios().length === 0) {
+        <p class="det-vacio text-center py-3 mb-0">
+          Este evento todavía no tiene comentarios.
+        </p>
+      }
+      @else {
+
+        @for (comentario of comentarios(); track comentario.id) {
+
+          <article class="det-comentario">
+
+            <div class="det-avatar">
+              {{ comentario.escritorComentario.username.charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="det-comentario-main">
+
+              <div class="det-comentario-cabecera">
+
+                <div class="det-comentario-autor">
+                  <strong>{{ comentario.escritorComentario.username }}</strong>
+                  <small>{{ comentario.fechaCreacion | date:'dd/MM/yyyy HH:mm' }}</small>
+
+                  @if (comentario.fechaModificacion !== comentario.fechaCreacion) {
+                    <small class="det-editado">(editado)</small>
+                  }
+                </div>
+
+                @if (accionesVisibles(comentario).length > 0) {
+                  <div class="det-acciones">
+                    @for (a of accionesVisibles(comentario); track a.id) {
+                      <button type="button"
+                              [class]="'btn btn-sm ' + a.clase"
+                              [title]="a.titulo"
+                              [disabled]="
+                                (a.id === ACCION.MODIFICAR && guardandoEdicion()) ||
+                                (a.id === ACCION.ELIMINAR && eliminandoId() === comentario.id)"
+                              (click)="ejecutar(a.id, comentario)">
+                        @if (a.id === ACCION.ELIMINAR && eliminandoId() === comentario.id) {
+                          <span class="spinner-border spinner-border-sm"></span>
+                        } @else {
+                          <i [class]="a.icono"></i>
+                        }
+                      </button>
+                    }
+                  </div>
+                }
+
+              </div>
+
+              @if (comentarioEditandoId() === comentario.id) {
+
+                <div class="mt-2">
+                  <textarea class="det-textarea"
+                            rows="3"
+                            maxlength="1000"
+                            [value]="contenidoEdicion()"
+                            (input)="contenidoEdicion.set($any($event.target).value)"></textarea>
+
+                  <div class="det-contador-texto">{{ contenidoEdicion().length }} / 1000</div>
+
+                  @if (errorEdicion()) {
+                    <div class="text-danger small mt-1">{{ errorEdicion() }}</div>
+                  }
+
+                  <div class="d-flex justify-content-end gap-2 mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary"
+                            [disabled]="guardandoEdicion()"
+                            (click)="cancelarEdicion()">
+                      Cancelar
+                    </button>
+
+                    <button type="button" class="btn btn-sm det-btn-principal"
+                            [disabled]="guardandoEdicion()"
+                            (click)="guardarEdicion(comentario)">
+                      @if (guardandoEdicion()) {
+                        <span class="spinner-border spinner-border-sm me-1"></span>
+                        Guardando...
+                      } @else {
+                        Guardar cambios
+                      }
+                    </button>
+                  </div>
+                </div>
+
+              }
+              @else {
+                <p class="det-comentario-texto">{{ comentario.contenido }}</p>
+              }
+
+            </div>
+          </article>
+
+        }
+
+      }
+
+      <!-- Publicar comentario -->
+      <div class="det-nuevo">
+
+        <h5 class="det-nuevo-titulo">Deja tu comentario</h5>
+
+        @if (auth.isLoggedIn()) {
+
+          <textarea class="det-textarea"
+                    rows="4"
+                    maxlength="1000"
+                    placeholder="Escribe tu comentario..."
+                    [value]="nuevoComentario()"
+                    (input)="nuevoComentario.set($any($event.target).value)"></textarea>
+
+          <div class="det-contador-texto">{{ nuevoComentario().length }} / 1000</div>
+
+          @if (errorPublicacion()) {
+            <div class="alert alert-danger py-2 mt-2">{{ errorPublicacion() }}</div>
+          }
+
+          <div class="text-end mt-3">
+            <button type="button" class="btn det-btn-principal"
+                    [disabled]="publicando() || !nuevoComentario().trim()"
+                    (click)="crearComentario()">
+              @if (publicando()) {
+                <span class="spinner-border spinner-border-sm me-1"></span>
+                Publicando...
+              } @else {
+                <i class="bi bi-send-fill me-1"></i> Publicar comentario
+              }
+            </button>
+          </div>
+
+        }
+        @else {
+          <p class="det-vacio mb-0">
+            Debes <a routerLink="/login" class="det-link">iniciar sesión</a>
+            para publicar un comentario.
+          </p>
+        }
+
+      </div>
+
+    </section>
+
+  }
+
+</div>

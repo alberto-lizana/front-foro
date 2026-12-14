@@ -1,0 +1,120 @@
+<div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+
+        <div class="modal-header">
+          <h5 class="modal-title">
+            {{ evento() ? 'Modificar evento' : 'Nuevo evento' }}
+          </h5>
+          <button type="button" class="btn-close" aria-label="Cerrar"
+                  [disabled]="guardando()" (click)="cancelado.emit()"></button>
+        </div>
+
+        <div class="modal-body">
+
+          @if (error()) {
+            <div class="alert alert-danger py-2" role="alert">
+              {{ error() }}
+            </div>
+          }
+
+          <div class="mb-3">
+            <label for="titulo" class="form-label">Título</label>
+            <input id="titulo" type="text" class="form-control"
+                   formControlName="titulo"
+                   [class.is-invalid]="invalido('titulo')" />
+            <div class="invalid-feedback">
+              Obligatorio, entre 10 y 150 caracteres.
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="fechaInicioEvento" class="form-label">
+                Fecha de inicio
+              </label>
+              <input id="fechaInicioEvento" type="datetime-local"
+                     class="form-control"
+                     formControlName="fechaInicioEvento"
+                     [class.is-invalid]="invalido('fechaInicioEvento')" />
+              <div class="invalid-feedback">
+                La fecha de inicio debe ser presente o futura.
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="fechaTerminoEvento" class="form-label">
+                Fecha de término
+              </label>
+              <input id="fechaTerminoEvento" type="datetime-local"
+                     class="form-control"
+                     formControlName="fechaTerminoEvento"
+                     [class.is-invalid]="invalido('fechaTerminoEvento')" />
+              <div class="invalid-feedback">
+                La fecha de término debe ser futura y posterior al inicio.
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="ubicacion" class="form-label">Ubicación</label>
+            <input id="ubicacion" type="text" class="form-control"
+                   formControlName="ubicacion"
+                   [class.is-invalid]="invalido('ubicacion')" />
+            <div class="invalid-feedback">
+              Obligatorio, máximo 500 caracteres.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="region" class="form-label">Región</label>
+            <select id="region" class="form-select"
+                    formControlName="region"
+                    [class.is-invalid]="invalido('region')">
+              <option value="" disabled>Selecciona una región</option>
+
+              @for (r of regiones(); track r.codigo) {
+                <option [value]="r.codigo">{{ r.nombre }}</option>
+              }
+            </select>
+            <div class="invalid-feedback">
+              Selecciona una región.
+            </div>
+          </div>
+
+          @if (evento()) {
+            <div class="form-check">
+              <input id="isActive" type="checkbox"
+                     class="form-check-input"
+                     formControlName="isActive" />
+              <label for="isActive" class="form-check-label">
+                Evento activo
+              </label>
+            </div>
+          }
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary"
+                  [disabled]="guardando()"
+                  (click)="cancelado.emit()">
+            Cancelar
+          </button>
+
+          <button type="submit" class="btn btn-primary"
+                  [disabled]="guardando()">
+            @if (guardando()) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+            }
+            Guardar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop fade show"></div>

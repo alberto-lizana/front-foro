@@ -1,0 +1,156 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-7">
+
+      @if (cargando()) {
+        <div class="text-center py-5">
+          <div class="spinner-border text-info" role="status">
+            <span class="visually-hidden">Cargando...</span>
+          </div>
+          <p class="text-muted mt-2">Cargando perfil...</p>
+        </div>
+      }
+      @else if (usuario(); as perfil) {
+
+        <div class="per-wrap" [class.per-inactivo]="!perfil.isActive">
+          <div class="per-card">
+
+            <!-- Encabezado -->
+            <div class="per-header">
+              <div class="per-avatar">
+                {{ perfil.username.charAt(0).toUpperCase() }}
+              </div>
+
+              <div class="per-header-info">
+                <h4 class="per-username">{{ perfil.username }}</h4>
+
+                @if (perfil.isActive) {
+                  <span class="per-estado activo">
+                    <i class="bi bi-check-circle-fill"></i> Activo
+                  </span>
+                } @else {
+                  <span class="per-estado inactivo">
+                    <i class="bi bi-x-circle-fill"></i> Inactivo
+                  </span>
+                }
+              </div>
+            </div>
+
+            <div class="per-separador"></div>
+
+            <!-- Datos de la cuenta (solo lectura) -->
+            <h5 class="per-subtitulo">
+              <i class="bi bi-person-badge-fill"></i> Datos de la cuenta
+            </h5>
+
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <div class="per-info-item">
+                  <i class="bi bi-person-fill"></i>
+                  <div>
+                    <span>Username</span>
+                    <strong>{{ perfil.username }}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <div class="per-info-item">
+                  <i class="bi bi-envelope-fill"></i>
+                  <div>
+                    <span>Correo electrónico</span>
+                    <strong>{{ perfil.email }}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="per-separador"></div>
+
+            <!-- Formulario editable -->
+            <h5 class="per-subtitulo">
+              <i class="bi bi-pencil-square"></i> Editar datos personales
+            </h5>
+
+            @if (mensaje()) {
+              <div class="alert alert-success py-2">{{ mensaje() }}</div>
+            }
+
+            @if (error()) {
+              <div class="alert alert-danger py-2">{{ error() }}</div>
+            }
+
+            <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+
+              <div class="row g-3">
+
+                <div class="col-12 col-md-6">
+                  <label for="nombre" class="per-label">Nombre</label>
+                  <input id="nombre" type="text"
+                         class="form-control per-input"
+                         formControlName="nombre"
+                         [class.is-invalid]="form.controls.nombre.invalid && form.controls.nombre.touched" />
+
+                  @if (form.controls.nombre.invalid && form.controls.nombre.touched) {
+                    <small class="text-danger">
+                      El nombre debe tener entre 3 y 50 caracteres.
+                    </small>
+                  }
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="appat" class="per-label">Apellido paterno</label>
+                  <input id="appat" type="text"
+                         class="form-control per-input"
+                         formControlName="appat"
+                         [class.is-invalid]="form.controls.appat.invalid && form.controls.appat.touched" />
+
+                  @if (form.controls.appat.invalid && form.controls.appat.touched) {
+                    <small class="text-danger">
+                      El apellido debe tener entre 3 y 50 caracteres.
+                    </small>
+                  }
+                </div>
+
+              </div>
+
+              <div class="text-end mt-4">
+                <button type="submit" class="btn per-btn-principal"
+                        [disabled]="guardando() || form.invalid">
+                  @if (guardando()) {
+                    <span class="spinner-border spinner-border-sm me-2"></span>
+                    Guardando...
+                  } @else {
+                    <i class="bi bi-save me-1"></i> Guardar cambios
+                  }
+                </button>
+              </div>
+
+            </form>
+
+            <div class="per-separador"></div>
+
+            <!-- Roles -->
+            <h5 class="per-subtitulo">
+              <i class="bi bi-shield-check"></i> Roles asignados
+            </h5>
+
+            <div class="d-flex gap-2 flex-wrap">
+              @for (asignacion of perfil.asignacionesRoles; track asignacion.id) {
+                <span class="per-rol">
+                  {{ asignacion.rol.nombre.replace('ROLE_', '') }}
+                </span>
+              }
+            </div>
+
+          </div>
+        </div>
+
+      }
+      @else {
+        <div class="alert alert-danger">{{ error() }}</div>
+      }
+
+    </div>
+  </div>
+</div>

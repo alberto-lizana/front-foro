@@ -1,0 +1,224 @@
+.per-wrap {
+  isolation: isolate;
+  padding: 10px;
+}
+
+.per-card {
+  position: relative;
+  background: #000;
+  color: white;
+  border-radius: 10px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.per-card::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 12px;
+  background: linear-gradient(-45deg, #e81cff 0%, #40c9ff 100%);
+  z-index: -10;
+  pointer-events: none;
+  transition: transform 0.4s ease;
+}
+
+.per-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(-45deg, #fc00ff 0%, #00dbde 100%);
+  transform: scale(0.98);
+  filter: blur(22px);
+  z-index: -1;
+  pointer-events: none;
+  transition: filter 0.4s ease;
+}
+
+.per-card:hover::after  { filter: blur(32px); }
+.per-card:hover::before { transform: scale(1.01); }
+
+.per-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.per-avatar {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(-45deg, #e81cff, #40c9ff);
+  color: #000;
+  font-weight: 800;
+  font-size: 32px;
+}
+
+.per-header-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.per-username {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.per-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.per-estado.activo {
+  color: #40c9ff;
+  background: rgba(64, 201, 255, 0.12);
+  border: 1px solid rgba(64, 201, 255, 0.4);
+}
+
+.per-estado.inactivo {
+  color: #aaa;
+  background: rgba(150, 150, 150, 0.12);
+  border: 1px solid rgba(150, 150, 150, 0.3);
+}
+
+.per-inactivo .per-avatar {
+  filter: grayscale(0.8) brightness(0.7);
+}
+
+.per-separador {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #e81cff, #40c9ff, transparent);
+  opacity: 0.7;
+}
+
+.per-subtitulo {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.per-subtitulo i {
+  color: #e81cff;
+  margin-right: 6px;
+}
+
+.per-info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 14px;
+  border-radius: 7px;
+  background: #111;
+  border: 1px solid #292929;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.per-info-item:hover {
+  border-color: #e81cff;
+  transform: translateY(-2px);
+}
+
+.per-info-item > i {
+  color: #e81cff;
+  font-size: 22px;
+  min-width: 24px;
+  text-align: center;
+}
+
+.per-info-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.per-info-item span {
+  color: #888;
+  font-size: 12px;
+}
+
+.per-info-item strong {
+  color: white;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.per-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.form-control.per-input {
+  background: #111;
+  color: white;
+  border: 1px solid #292929;
+  border-radius: 7px;
+  padding: 10px 12px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-control.per-input:focus {
+  background: #111;
+  color: white;
+  border-color: #e81cff;
+  box-shadow: 0 0 0 3px rgba(232, 28, 255, 0.2);
+}
+
+.form-control.per-input.is-invalid {
+  border-color: #dc3545;
+  background-image: none;
+}
+
+.per-btn-principal {
+  background: linear-gradient(-45deg, #e81cff, #40c9ff);
+  border: none;
+  color: #000;
+  font-weight: 700;
+}
+
+.per-btn-principal:hover:not(:disabled) {
+  color: #000;
+  filter: brightness(1.1);
+}
+
+.per-btn-principal:disabled {
+  opacity: 0.5;
+}
+
+.per-rol {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #40c9ff;
+  background: rgba(64, 201, 255, 0.12);
+  border: 1px solid rgba(64, 201, 255, 0.4);
+}
+
+@media (max-width: 576px) {
+  .per-card     { padding: 18px; }
+  .per-avatar   { flex-basis: 56px; width: 56px; height: 56px; font-size: 24px; }
+  .per-username { font-size: 21px; }
+}

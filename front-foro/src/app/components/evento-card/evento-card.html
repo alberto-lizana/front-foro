@@ -1,0 +1,47 @@
+<div class="evt-wrap" [class.evento-inactivo]="!evento().isActive">
+
+  <div class="evt-card">
+
+    @if (!evento().isActive) {
+      <span class="evt-badge">INACTIVO</span>
+    }
+
+    @if (accionesVisibles().length > 0) {
+      <div class="evt-acciones">
+        @for (a of accionesVisibles(); track a.id) {
+          <button type="button"
+                  [class]="'btn btn-sm ' + a.clase"
+                  [title]="a.titulo"
+                  (click)="ejecutar(a.id)">
+            <i [class]="a.icono"></i>
+          </button>
+        }
+      </div>
+    }
+
+    <a class="evt-link" [routerLink]="['/eventos', evento().id]">
+
+      <img class="evt-img"
+           src="assets/IMG/default_evento.jpg"
+           alt="Imagen del evento" />
+
+      <div class="evt-body">
+        <h5 class="evt-title">{{ evento().titulo }}</h5>
+
+        <p>📅 {{ evento().fechaInicioEvento | date:'dd/MM/yyyy' }}</p>
+
+        <p>
+          🕒 {{ evento().fechaInicioEvento | date:'HH:mm' }}
+          - {{ evento().fechaTerminoEvento | date:'HH:mm' }}
+        </p>
+
+        <p class="evt-region">📍 {{ regionNombre() }}</p>
+
+        <p>👤 {{ evento().autorEvento.username }}</p>
+      </div>
+
+    </a>
+
+  </div>
+
+</div>

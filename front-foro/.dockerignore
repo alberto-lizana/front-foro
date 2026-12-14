@@ -1,0 +1,29 @@
+# Dependencias
+node_modules/
+
+# Compilaciones
+dist/
+.angular/
+coverage/
+
+# Archivos de Git
+.git/
+.gitignore
+
+# Configuración de editores
+.idea/
+.vscode/
+*.iml
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Variables de entorno locales
+.env
+.env.*
