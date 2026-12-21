@@ -1,14 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { UsuarioService } from '../../services/usuario.service';
-
-function passwordsIguales(control: AbstractControl): ValidationErrors | null {
-  const password = control.get('password')?.value;
-  const confirmar = control.get('confirmar')?.value;
-  return password === confirmar ? null : { noCoinciden: true };
-}
+import { PATRON_PASSWORD, passwordsIguales } from '../../utils/utils';
 
 @Component({
   selector: 'app-registro',
@@ -25,11 +20,19 @@ export class Registro {
 
   readonly form = this.fb.nonNullable.group(
     {
-      nombre: ['', [Validators.required, Validators.maxLength(50)]],
-      appat: ['', [Validators.required, Validators.maxLength(50)]],
+      nombre: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
+      appat: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(50)]],
       email: ['', [Validators.required, Validators.email, Validators.maxLength(250)]],
       username: ['', [Validators.required, Validators.maxLength(255)]],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+           password: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(10),
+          Validators.maxLength(50),
+          Validators.pattern(PATRON_PASSWORD),
+        ],
+      ],
       confirmar: ['', Validators.required],
     },
     { validators: passwordsIguales }

@@ -19,7 +19,7 @@ export class RecuperarPassword {
   readonly codigo = signal<string | null>(null);
 
   readonly recuperarForm = this.fb.group({
-    email: ['', [Validators.required, Validators.email]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(250)]],
   });
 
   solicitarCodigo(): void {

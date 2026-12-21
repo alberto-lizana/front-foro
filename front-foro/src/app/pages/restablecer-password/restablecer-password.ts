@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { PATRON_PASSWORD } from '../../utils/utils';
 
 @Component({
   selector: 'app-restablecer-password',
@@ -19,9 +20,17 @@ export class RestablecerPassword {
   readonly mensajeError = signal('');
 
   readonly restablecerForm = this.fb.group({
-    email: [this.route.snapshot.queryParamMap.get('email') ?? '', [Validators.required, Validators.email]],
+    email: [this.route.snapshot.queryParamMap.get('email') ?? '', [Validators.required, Validators.email, Validators.maxLength(250)]],
     codigo: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
-    nuevaPassword: ['', Validators.required],
+    nuevaPassword: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(10),
+          Validators.maxLength(50),
+          Validators.pattern(PATRON_PASSWORD),
+        ],
+      ],
   });
 
   restablecer(): void {
