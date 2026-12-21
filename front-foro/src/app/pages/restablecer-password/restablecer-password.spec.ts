@@ -53,7 +53,7 @@ describe('RestablecerPassword', () => {
     component.restablecerForm.setValue({
       email: 'alberto@correo.cl',
       codigo: '123456',
-      nuevaPassword: 'nueva123',
+      nuevaPassword: '123456789.Aa',
     });
   }
 
@@ -148,7 +148,7 @@ describe('RestablecerPassword', () => {
   });
 
   it('debería aceptar una nueva contraseña cuando contiene un valor', () => {
-    component.restablecerForm.controls.nuevaPassword.setValue('nueva123');
+    component.restablecerForm.controls.nuevaPassword.setValue('123456789.Aa');
 
     expect(component.restablecerForm.controls.nuevaPassword.valid).toBe(true);
   });
@@ -193,7 +193,7 @@ describe('RestablecerPassword', () => {
     expect(authService.restablecerPassword).toHaveBeenCalledWith({
       email: 'alberto@correo.cl',
       codigo: '123456',
-      nuevaPassword: 'nueva123',
+      nuevaPassword: '123456789.Aa',
     });
   });
 

@@ -20,8 +20,8 @@ describe('Registro', () => {
     appat: 'Lizana',
     email: 'alberto@correo.cl',
     username: 'alberto123',
-    password: '123456',
-    confirmar: '123456',
+    password: '123456789.Aa',
+    confirmar: '123456789.Aa',
   };
 
   beforeEach(async () => {
@@ -147,8 +147,8 @@ describe('Registro', () => {
 
   it('debería invalidar el formulario cuando las contraseñas no coinciden', () => {
     component.form.patchValue({
-      password: '123456',
-      confirmar: '654321',
+      password: '123456789.Aa',
+      confirmar: '654321.Aaasdas',
     });
 
     expect(component.form.hasError('noCoinciden')).toBe(true);
@@ -157,11 +157,11 @@ describe('Registro', () => {
 
   it('debería volver válido el formulario cuando se corrige la confirmación', () => {
     component.form.patchValue({
-      password: '123456',
+      password: '123456789.Aa',
       confirmar: '654321',
     });
 
-    component.form.controls.confirmar.setValue('123456');
+    component.form.controls.confirmar.setValue('123456789.Aa');
 
     expect(component.form.hasError('noCoinciden')).toBe(false);
   });
@@ -226,7 +226,7 @@ describe('Registro', () => {
       appat: 'Lizana',
       email: 'alberto@correo.cl',
       username: 'alberto123',
-      password: '123456',
+      password: '123456789.Aa',
     });
   });
 
